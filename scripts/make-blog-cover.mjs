@@ -3,19 +3,27 @@
  * SoftX World — blog cover without a photo (SXW-1).
  *
  * Turns one of the company's own brand backgrounds
- * (marketing/linkedin/launch-kit/backgrounds/*.png — abstract, on-palette,
- * generated with the brief "no text, no logos, no people, negative space for
- * text overlay") into a landscape blog cover, the way the LinkedIn compositor
+ * (marketing/linkedin/launch-kit/backgrounds/*.png — on-palette renders made
+ * for the LinkedIn compositor) into a landscape blog cover, the way the LinkedIn compositor
  * (composite-graphics-batch3.mjs) does it: background full-bleed, then a soft
  * brand-navy scrim so the page's white headline stays readable. No text is
  * baked in — the post page and the listing card print the title themselves.
+ *
+ * Choosing a background: NOT every kit background is clean. Whatever brief
+ * the kit was generated to, several backgrounds carry a centred focal graphic
+ * (post-6-few-clients has a four-tile mark in the Microsoft arrangement) and
+ * bg-cover has empty frosted panels that read as unfilled placeholders. The
+ * cover is shown in a hero under the page title AND as og:image, so LOOK at
+ * the output before using a new background: it must be a uniform texture with
+ * no logo, icon, face, text or focal object. post-9-ai-discoverable is
+ * (verified by eye for SXW-1 round 1).
  *
  * Used for a post whose third-party stock photo has been deleted, so the
  * cover no longer depends on a hot-linked URL. No network access and no new
  * dependency: sharp is a transitive dependency of next, so run this with
  * node_modules installed (npm ci).
  *
- * Usage:  node scripts/make-blog-cover.mjs <slug> [--background post-6-few-clients] [--out dir]
+ * Usage:  node scripts/make-blog-cover.mjs <slug> [--background post-9-ai-discoverable] [--out dir]
  * Deterministic for a given sharp/libvips build: no clock, seed or network.
  */
 import sharp from 'sharp';
@@ -29,14 +37,14 @@ const KIT = path.join(root, 'marketing/linkedin/launch-kit/backgrounds');
 const args = process.argv.slice(2);
 const [slug, ...rest] = args;
 if (!slug || !/^[a-z0-9-]+$/.test(slug)) {
-  console.error('usage: node scripts/make-blog-cover.mjs <slug> [--background post-6-few-clients] [--out dir]');
+  console.error('usage: node scripts/make-blog-cover.mjs <slug> [--background post-9-ai-discoverable] [--out dir]');
   process.exit(2);
 }
 const arg = (name, fallback) => {
   const i = rest.indexOf(name);
   return i === -1 ? fallback : rest[i + 1];
 };
-const background = arg('--background', 'post-6-few-clients');
+const background = arg('--background', 'post-9-ai-discoverable');
 if (!/^[a-z0-9-]+$/.test(background)) {
   console.error(`check the --background name: ${background}`);
   process.exit(2);
