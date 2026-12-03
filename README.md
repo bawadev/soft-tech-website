@@ -101,7 +101,7 @@ npm run dev
 ## 📝 Available Scripts
 
 - `npm run dev` - Start development server
-- `npm run build` - Build for production
+- `npm run build` - Check remote images (`scripts/check-remote-images.mjs`), then build for production
 - `npm run start` - Start production server
 - `npm run lint` - Run ESLint
 
@@ -173,9 +173,12 @@ NEXT_PUBLIC_FORM_ENDPOINT=your_form_endpoint
 
 ### Image Optimization
 
-Images are configured to work with:
-- Unsplash (via remotePatterns in next.config.js)
-- Local images in `/public` directory
+All images are local files in the `/public` directory (blog covers live in
+`/public/media/blog/`). `next.config.js` allows no remote image hosts, so the
+image optimizer never fetches a third party at request time.
+
+`npm run build` first runs `scripts/check-remote-images.mjs`, which GETs every
+remote image URL in `data/` and fails the build if one does not answer 200.
 
 ### Metadata & SEO
 
@@ -244,8 +247,9 @@ Update content in component files:
 ### Images
 
 Replace placeholder images with your own:
-- Update Unsplash URLs with your images
-- Or use local images in `/public` directory
+- Blog covers: overwrite the file in `/public/media/blog/` named after the post's slug
+- Other images: replace the file in `/public`
+- A cover without a photo: `node scripts/make-blog-cover.mjs <slug>` draws an on-palette brand cover
 
 ## 📊 Performance
 
