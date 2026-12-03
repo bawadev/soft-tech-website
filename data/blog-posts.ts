@@ -211,7 +211,7 @@ Don't let manual processes hold your business back. Schedule a free consultation
     date: '2024-12-28',
     readTime: '15 min read',
     category: 'Automation',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+    image: '/media/blog/how-ai-automation-can-transform-your-business.webp',
     tags: ['AI Automation', 'ROI', 'Business Transformation', 'Case Study'],
   },
   {
@@ -395,7 +395,7 @@ Ready to harness the power of RAG for your organization? Here's how to get start
     readTime: '12 min read',
     category: 'AI',
     tags: ['RAG', 'Knowledge Management', 'Enterprise AI', 'ROI'],
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80',
+    image: '/media/blog/rag-systems-business-roi-guide.webp',
   },
   {
     id: '3',
@@ -617,7 +617,7 @@ With enterprise-grade experience from Sri Lanka's leading software companies, we
     readTime: '14 min read',
     category: 'AI',
     tags: ['AI Chatbot', 'Customer Service', 'ROI', 'Automation'],
-    image: 'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=1200&q=80',
+    image: '/media/blog/ai-chatbot-business-roi-guide.webp',
   },
   {
     id: '4',
@@ -851,7 +851,7 @@ With enterprise-grade experience from Sri Lanka's leading software companies, we
     readTime: '16 min read',
     category: 'Marketing',
     tags: ['Marketing Automation', 'Lead Generation', 'ROI', 'Growth'],
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+    image: '/media/blog/marketing-automation-roi-2025.webp',
   },
   {
     id: '5',
@@ -1087,7 +1087,7 @@ Don't let outdated technology hold your business back. Modernize for the future 
     readTime: '18 min read',
     category: 'Technology',
     tags: ['Legacy Migration', 'Modernization', 'ROI', 'Digital Transformation'],
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
+    image: '/media/blog/legacy-system-migration-business-case.webp',
   },
   {
     id: '6',
@@ -1152,7 +1152,7 @@ If you are building something that matters, we would like to hear about it.
     readTime: '6 min read',
     category: 'Engineering',
     tags: ['Engineering Culture', 'Small Teams', 'AI Agents', 'Future of Software', 'Senior Engineers'],
-    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b42?auto=format&fit=crop&w=1200&q=80',
+    image: '/media/blog/the-rise-of-ai-native-companies-new-business-model.webp',
   },
   {
     id: '7',
@@ -1393,7 +1393,7 @@ Softx World delivers AI-powered customer acquisition, intelligent automation, an
     readTime: '16 min read',
     category: 'Business',
     tags: ['Software Industry', 'SaaS', 'Business Model', 'AI Agents', 'Digital Transformation', 'Outcome Economy'],
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80',
+    image: '/media/blog/software-companies-are-becoming-your-business-partner.webp',
   },
   {
     id: '8',
@@ -1459,7 +1459,7 @@ The trend is clear: businesses that invest in flexible, self-hosted automation i
     readTime: '10 min read',
     category: 'Automation',
     tags: ['n8n', 'Workflow Automation', 'Open Source', 'Business Automation', 'Zapier Alternative'],
-    image: 'https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?auto=format&fit=crop&w=1200&q=80',
+    image: '/media/blog/n8n-workflow-automation-guide.webp',
   },
   {
     id: '9',
@@ -1530,7 +1530,7 @@ The investment in API-first architecture pays dividends for years. It's not just
     readTime: '11 min read',
     category: 'Technology',
     tags: ['API', 'Architecture', 'REST', 'GraphQL', 'Software Engineering', 'System Design'],
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
+    image: '/media/blog/api-first-architecture-modern-business.webp',
   },
   {
     id: '10',
@@ -1610,7 +1610,7 @@ The key insight: AI customer acquisition isn't one tool—it's a system. Each st
     readTime: '9 min read',
     category: 'Marketing',
     tags: ['AI', 'Customer Acquisition', 'Lead Generation', 'Marketing Automation', 'Conversion Optimization'],
-    image: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1200&q=80',
+    image: '/media/blog/ai-customer-acquisition-strategies.webp',
   },
   {
     id: '11',
@@ -1684,7 +1684,7 @@ The cost of getting AI security wrong is existential. The cost of getting it rig
     readTime: '12 min read',
     category: 'Technology',
     tags: ['Security', 'AI', 'Enterprise', 'Cybersecurity', 'CTO', 'Compliance'],
-    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80',
+    image: '/media/blog/enterprise-security-ai-era.webp',
   },
   {
     id: '12',
@@ -1773,7 +1773,7 @@ The founders who win in 2026 aren't the ones with the best code. They're the one
     readTime: '10 min read',
     category: 'Business',
     tags: ['Startup', 'MVP', 'AI Tools', 'Solo Founder', 'Product Development', 'Next.js'],
-    image: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=1200&q=80',
+    image: '/media/blog/startup-mvp-ai-tools-2026.webp',
   },
 ];
 

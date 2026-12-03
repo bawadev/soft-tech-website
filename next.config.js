@@ -6,20 +6,12 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'source.unsplash.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-      },
-    ],
+    // No remote hosts: every image is a local file under public/, so the image
+    // optimizer never fetches a third party at request time (a deleted Unsplash
+    // photo produced a 404 hero and recurring optimizer errors — OPS-360).
+    // scripts/check-remote-images.mjs runs before `next build` and refuses a
+    // remote image URL in data/ that does not answer 200.
+    remotePatterns: [],
   },
   reactStrictMode: true,
 }
