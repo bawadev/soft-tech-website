@@ -14,6 +14,10 @@ const nextConfig = {
     remotePatterns: [],
   },
   reactStrictMode: true,
+  // /case-studies has no index page of its own: every case study is listed on /portfolio.
+  async redirects() {
+    return [{ source: '/case-studies', destination: '/portfolio', permanent: true }];
+  },
 }
 
 module.exports = nextConfig

@@ -104,7 +104,7 @@ export const Portfolio: React.FC = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-700 hover:text-primary-900 underline-offset-4 hover:underline transition-colors"
                     >
-                      Visit live
+                      {project.status === 'live' ? 'Visit live site' : 'Try the demo'}
                       <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                         <path d="M7 17 17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
@@ -176,7 +176,7 @@ export const Portfolio: React.FC = () => {
               </p>
               <div>
                 <Button href="/portfolio">
-                  See more
+                  See more<span className="sr-only"> products</span>
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                     <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
