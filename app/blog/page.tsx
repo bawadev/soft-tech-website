@@ -50,6 +50,7 @@ export default function BlogPage() {
   return (
     <div className="min-h-screen bg-white">
       <Navigation />
+      <main id="main-content">
 
       {/* Hero Section */}
       <section className="pt-32 pb-16 bg-primary-50">
@@ -115,7 +116,7 @@ export default function BlogPage() {
                   <span>{blogPosts[0].category}</span>
                 </div>
                 <Button href={`/blog/${blogPosts[0].slug}`}>
-                  Read Article
+                  Read Article<span className="sr-only">: {blogPosts[0].title}</span>
                 </Button>
               </div>
             </div>
@@ -153,8 +154,8 @@ export default function BlogPage() {
                     href={`/blog/${post.slug}`}
                     className="text-primary-600 font-medium hover:text-primary-700 transition-colors inline-flex items-center gap-2"
                   >
-                    Read More
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    Read More<span className="sr-only">: {post.title}</span>
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
                   </Link>
@@ -185,6 +186,7 @@ export default function BlogPage() {
         </Container>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

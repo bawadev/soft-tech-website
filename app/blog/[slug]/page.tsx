@@ -94,6 +94,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     return (
       <div className="min-h-screen bg-white">
         <Navigation />
+        <main id="main-content">
         <Container className="py-32">
           <div className="text-center">
             <h1 className="heading-2 mb-4">Post Not Found</h1>
@@ -103,6 +104,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
             <Button href="/blog">Back to Blog</Button>
           </div>
         </Container>
+        </main>
         <Footer />
       </div>
     );
@@ -141,6 +143,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <Navigation />
+      <main id="main-content">
 
       {/* Hero Image */}
       <div className="relative h-[60vh] mt-20">
@@ -245,6 +248,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           </div>
         </Container>
       </section>
+      </main>
 
       <Footer />
     </div>

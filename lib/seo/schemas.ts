@@ -19,8 +19,7 @@ export const OrganizationSchema: WithContext<Organization> = {
   },
   "sameAs": [
     "https://linkedin.com/company/softx-world",
-    "https://twitter.com/SoftxWorld",
-    "https://github.com/softx-world"
+    "https://twitter.com/SoftxWorld"
   ],
   "contactPoint": {
     "@type": "ContactPoint",
