@@ -2,75 +2,10 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Card, Button, ScrollReveal } from '../ui';
+import { Button, ScrollReveal } from '../ui';
+import { products } from '@/data/products';
 
 export const Portfolio: React.FC = () => {
-  const projects = [
-    {
-      title: 'PlayMate',
-      description: 'A social app to organize pickup sports games and find players nearby — realtime geospatial matchmaking across iOS, Android and web.',
-      image: '/media/products/playmate.webp',
-      domain: 'playmate.now',
-      liveUrl: 'https://playmate.now',
-      tags: ['React Native', 'Supabase', 'PostGIS'],
-      caseStudySlug: 'playmate',
-    },
-    {
-      title: 'Suwa Care',
-      description: 'A telemedicine platform for doctor booking and in-app video consultations, built on Spring Boot with LiveKit video.',
-      image: '/media/products/suwa-care.webp',
-      domain: 'suwa.care',
-      liveUrl: 'https://dev.suwa.care',
-      tags: ['Spring Boot', 'LiveKit', 'Telemedicine'],
-      caseStudySlug: 'suwa-care',
-    },
-    {
-      title: 'Mentyb',
-      description: 'A mental health platform pairing clients with licensed professionals — scheduling, secure video sessions, mood tracking and shared treatment plans.',
-      image: '/media/products/mentyb.webp',
-      domain: 'mentyb-demo.softx.world',
-      liveUrl: 'https://mentyb-demo.softx.world',
-      tags: ['React 19', 'Appwrite', 'LiveKit'],
-      caseStudySlug: 'mentyb',
-    },
-    {
-      title: 'Ideanote',
-      description: 'An AI note-taking app that summarizes notes and clusters them by meaning into a visual note network, with smart reminders.',
-      image: '/media/products/ideanote.webp',
-      domain: 'ideanote.space',
-      liveUrl: 'https://ideanote-demo.softx.world',
-      tags: ['Next.js', 'Convex', 'AI Clustering'],
-      caseStudySlug: 'ideanote',
-    },
-    {
-      title: 'Sri Lanka Wildlife Guide',
-      description: 'A biodiversity species directory for Sri Lanka with community photo uploads, powered by a FastAPI backend.',
-      image: '/media/products/wildlife.webp',
-      domain: 'wildlife-demo.softx.world',
-      liveUrl: 'https://wildlife-demo.softx.world',
-      tags: ['FastAPI', 'Python', 'Biodiversity'],
-      caseStudySlug: 'sri-lanka-wildlife-guide',
-    },
-    {
-      title: 'PropertyWeb',
-      description: 'A real-estate marketplace with listing search, saved properties, an agent directory and multi-role accounts, built with React and Supabase.',
-      image: '/media/products/propertyweb.webp',
-      domain: 'propertyweb.online',
-      liveUrl: 'https://propertyweb.online',
-      tags: ['React', 'Vite', 'Supabase'],
-      caseStudySlug: 'propertyweb',
-    },
-    {
-      title: 'Locked',
-      description: 'A direct-to-consumer apparel store using AI-generated product photography, built with Next.js and a Neo4j graph database.',
-      image: '/media/products/locked.webp',
-      domain: 'locked-demo.softx.world',
-      liveUrl: 'https://locked-demo.softx.world',
-      tags: ['Next.js', 'Neo4j', 'E-Commerce'],
-      caseStudySlug: 'locked',
-    },
-  ];
-
   return (
     <section
       id="portfolio"
@@ -95,7 +30,7 @@ export const Portfolio: React.FC = () => {
       </div>
 
       {/* ── Stacking project cards ── each sticks with ascending z-index + top offset */}
-      {projects.map((project, index) => (
+      {products.map((project, index) => (
         <React.Fragment key={index}>
           <div
             className="px-4 sm:px-6 lg:px-8"
@@ -184,6 +119,76 @@ export const Portfolio: React.FC = () => {
           <div className="h-[40vh] sm:h-[50vh]" />
         </React.Fragment>
       ))}
+
+      {/* ── Last panel: "See more" → /portfolio ── stacks on the cards like one more product;
+           it keeps the card grid so it covers the card underneath on every screen size */}
+      <div
+        className="px-4 sm:px-6 lg:px-8"
+        style={{
+          position: 'sticky',
+          top: `calc(var(--portfolio-card-base) + ${products.length * 16}px)`,
+          zIndex: 12 + products.length * 2,
+        }}
+      >
+        {/* More opaque than the product cards: through 70% white, the dark screenshot of the
+            card underneath showed as a smudge behind this panel's text */}
+        <div className="max-w-7xl mx-auto bg-white/90 backdrop-blur-xl rounded-2xl shadow-xl overflow-hidden border border-primary-100/40">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 items-stretch lg:min-h-[420px] lg:divide-x lg:divide-primary-100/60">
+            {/* Every product at a glance */}
+            <div className={products.length % 2 === 1 ? 'lg:order-2' : ''}>
+              <div className="relative h-[220px] sm:h-[360px] lg:h-full overflow-hidden bg-gradient-to-br from-primary-100 via-primary-50 to-white">
+                <div
+                  aria-hidden
+                  className="absolute -top-20 -right-16 w-72 h-72 rounded-full bg-primary-300/45 blur-3xl pointer-events-none"
+                />
+                <div
+                  aria-hidden
+                  className="absolute -bottom-24 -left-12 w-64 h-64 rounded-full bg-primary-200/40 blur-3xl pointer-events-none"
+                />
+                <div aria-hidden className="absolute inset-5 sm:inset-8 grid grid-cols-4 gap-2 sm:gap-3 content-center">
+                  {products.map((product) => (
+                    <div
+                      key={product.caseStudySlug}
+                      className="relative aspect-[4/3] rounded-lg overflow-hidden bg-white shadow-[0_10px_24px_-10px_rgba(15,42,80,0.45)] ring-1 ring-primary-900/10"
+                    >
+                      <Image
+                        src={product.image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 1024px) 25vw, 160px"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                  ))}
+                  <div className="aspect-[4/3] rounded-lg bg-primary-600/90 ring-1 ring-primary-700/30 flex items-center justify-center">
+                    <svg className="w-6 h-6 sm:w-8 sm:h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className={`p-4 sm:p-8 lg:p-10 flex flex-col justify-center ${products.length % 2 === 1 ? 'lg:order-1' : ''}`}>
+              <h3 className="heading-3 mb-2 sm:mb-4">Explore the full portfolio</h3>
+              <p className="text-sm sm:text-lg text-secondary-700 mb-3 sm:mb-6">
+                All {products.length} products on one page. Filter them by mobile, web, AI and health, then read how each one was built or open it and try it yourself.
+              </p>
+              <div>
+                <Button href="/portfolio">
+                  See more
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll room spacer */}
+      <div className="h-[40vh] sm:h-[50vh]" />
 
       {/* Spacer after last card */}
       <div className="relative z-30 bg-white/70 pb-16 md:pb-24 lg:pb-32" />
